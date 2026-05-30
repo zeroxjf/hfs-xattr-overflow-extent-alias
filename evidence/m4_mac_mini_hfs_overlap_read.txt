@@ -1,0 +1,35 @@
+begin_set path=/tmp/hfs_xattr_overflow_extent_alias_m4_check/mnt/victim attr=user.rumpus65536 len=65536
+setxattr=0 len=65536 errno=0 (Undefined error: 0)
+begin_set path=/tmp/hfs_xattr_overflow_extent_alias_m4_check/mnt/victim attr=user.rumpus131072 len=131072
+setxattr=0 len=131072 errno=0 (Undefined error: 0)
+volume blockSize=0x1000 totalBlocks=0x8000 freeBlocks=0x7ccd nextAllocation=0xd12 attrsLogical=0x100000 attrsNodeSize=0x2000 firstLeaf=1 leafRecords=2
+node=1   rec=1  fileID=18    startBlock=0     type=fork    imageOff=0x104096 name='user.rumpus65536'
+  logical=0x10000 totalBlocks=16 primarySum=16
+  extent[0] start=0xd02 count=0x10
+wrote /tmp/hfs_xattr_overflow_extent_alias_m4_check/malformed_overflow.img
+overflow_record name='user.rumpus65536' startBlock=8 malformed=1 growLogical=1 overlapBlocks=default insertedOff=0x10411c insertedLen=0x76 leafRecords=3
+fork_patch forkOff=0x1040cc totalBlocks=16 logical=0x11000 nextAllocation=0xd12
+volume blockSize=0x1000 totalBlocks=0x8000 freeBlocks=0x7ccd nextAllocation=0xd12 attrsLogical=0x100000 attrsNodeSize=0x2000 firstLeaf=1 leafRecords=2
+node=1   rec=1  fileID=18    startBlock=0     type=fork    imageOff=0x104096 name='user.rumpus65536'
+  logical=0x10000 totalBlocks=16 primarySum=16
+  extent[0] start=0xd02 count=0x10
+wrote /tmp/hfs_xattr_overflow_extent_alias_m4_check/total_blocks_consistent_overlap.img
+overflow_record name='user.rumpus65536' startBlock=8 malformed=0 growLogical=1 overlapBlocks=1 insertedOff=0x10411c insertedLen=0x76 leafRecords=3
+fork_patch forkOff=0x1040cc totalBlocks=17 logical=0x11000 nextAllocation=0xd12
+== malformed overflow read ==
+begin_get path=/tmp/hfs_xattr_overflow_extent_alias_m4_check/mnt/victim attr=user.rumpus65536 len=69632
+getxattr_size=69632 errno=0 (Undefined error: 0)
+getxattr=-1 len=69632 errno=93 (Attribute not found)
+read_status label="malformed overflow read" rc=1 continuing=1
+== total-blocks-consistent overlap read ==
+begin_get path=/tmp/hfs_xattr_overflow_extent_alias_m4_check/mnt/victim attr=user.rumpus65536 len=69632
+getxattr_size=69632 errno=0 (Undefined error: 0)
+getxattr=69632 len=69632 errno=0 (Undefined error: 0)
+prefix=4141414141414141414141414141414141414141414141414141414141414141
+suffix=4242424242424242424242424242424242424242424242424242424242424242
+at_0x10000=4242424242424242424242424242424242424242424242424242424242424242
+read_status label="total-blocks-consistent overlap read" rc=0
+base=/tmp/hfs_xattr_overflow_extent_alias_m4_check/base.img
+malformed=/tmp/hfs_xattr_overflow_extent_alias_m4_check/malformed_overflow.img
+overlap=/tmp/hfs_xattr_overflow_extent_alias_m4_check/total_blocks_consistent_overlap.img
+read_summary successes=1 failures=1

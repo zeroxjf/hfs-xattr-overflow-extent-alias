@@ -4,6 +4,8 @@ PoC for the macOS HFS extended-attribute overflow-extent aliasing bug.
 
 Writeup: https://www.patreon.com/posts/i-chased-mythos-159626707
 
+Read evidence is in `evidence/`.
+
 Build:
 
 ```sh
